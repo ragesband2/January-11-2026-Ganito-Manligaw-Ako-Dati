@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganito Manligaw Ako Dati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .year {
+            color: #6f42c1;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f8d7da;
+            color: #721c24;
+            font-size: 1.2rem;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .item-number {
+            font-weight: bold;
+            color: #6f42c1;
+            font-size: 1.2rem;
+        }
+        
+        .item-content {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .item-content:hover {
+            transform: scale(1.05);
+            color: #d63384;
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 80px;
+            margin-right: 15px;
+            border-radius: 10px;
+            object-fit: cover;
+            transition: all 2s ease;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .item-image:hover {
+            filter: hue-rotate(90deg) saturate(150%);
+            box-shadow: 0 0 20px 5px rgba(255, 0, 255, 0.7);
+            transform: scale(1.1);
+        }
+        
+        .item-text {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .voice-btn {
+            padding: 10px 20px;
+            background-color: #6f42c1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background-color: #5a32a3;
+            transform: translateY(-2px);
+        }
+        
+        .voice-btn.active {
+            background-color: #d63384;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #6f42c1;
+            font-size: 0.9rem;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #6f42c1;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ganito Manligaw Ako Dati</h1>
+        <div class="year">2026</div>
+    </header>
+    
+    <main class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Paraan ng Panliligaw</th>
+                    <th>Larawan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="item-number">1</td>
+                    <td class="item-content" data-text="Love letters. Sumusulat ako ng mga malalim at matatamis na liham na nagpapahayag ng aking nararamdaman.">
+                        <div class="item-text">Love letters</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/loveletter/80/80.jpg" alt="Love letters" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">2</td>
+                    <td class="item-content" data-text="Origami flowers. Gumagawa ako ng mga magagandang origami flowers na simbolo ng aking pag-ibig at pagmamalasakit.">
+                        <div class="item-text">Origami flowers</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/origamiflower/80/80.jpg" alt="Origami flowers" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">3</td>
+                    <td class="item-content" data-text="Origami heart na tumitibok. Gumagawa ako ng espesyal na origami heart na may mekanismo para ito ay 'tumibok' kapag binuksan.">
+                        <div class="item-text">Origami heart na tumitibok</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/origamiheart/80/80.jpg" alt="Origami heart" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">4</td>
+                    <td class="item-content" data-text="Karaoke name ng jowa. Kumakanta ako ng mga love songs at paminsan-minsan ay binabago ang lyrics upang isama ang pangalan ng aking minamahal.">
+                        <div class="item-text">Karaoke name ng jowa</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/karaoke/80/80.jpg" alt="Karaoke" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">5</td>
+                    <td class="item-content" data-text="Website mahal kita.com. Gumawa ako ng personal na website na naglalaman ng lahat ng dahilan kung bakit ko siya mahal.">
+                        <div class="item-text">Website mahal kita.com</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/website/80/80.jpg" alt="Website" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">6</td>
+                    <td class="item-content" data-text="Pick up lines. Gumagamit ako ng mga kakaibang at nakakatawang pick up lines na tiyak na magpapangiti sa kanya.">
+                        <div class="item-text">Pick up lines</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/pickuplines/80/80.jpg" alt="Pick up lines" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">7</td>
+                    <td class="item-content" data-text="Stuffed toy. Nagbibigay ako ng mga stuffed toy na may kasamang liham o mensahe na para sa kanya.">
+                        <div class="item-text">Stuffed toy</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/stuffedtoy/80/80.jpg" alt="Stuffed toy" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">8</td>
+                    <td class="item-content" data-text="Third party vs. ex original game website. Gumawa ako ng interaktibong game website tungkol sa pagpili sa pag-ibig.">
+                        <div class="item-text">Third party vs. ex original game website</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/game/80/80.jpg" alt="Game website" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">9</td>
+                    <td class="item-content" data-text="Time zone. Nag-aalala ako sa oras niya at palagi kong inaalala ang mga espesyal na okasyon kahit magkaiba ang time zone namin.">
+                        <div class="item-text">Time zone</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/timezone/80/80.jpg" alt="Time zone" class="item-image"></td>
+                </tr>
+                <tr>
+                    <td class="item-number">10</td>
+                    <td class="item-content" data-text="Love Dictionaries. Gumagawa ako ng personal na dictionary na naglalarawan sa kanya sa pamamagitan ng mga salitang nag-uumpisa sa bawat letra ng pangalan niya.">
+                        <div class="item-text">Love Dictionaries</div>
+                    </td>
+                    <td><img src="https://picsum.photos/seed/lovedictionary/80/80.jpg" alt="Love Dictionaries" class="item-image"></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="voice-controls">
+            <button id="maleVoice" class="voice-btn">Lalaking Boses</button>
+            <button id="femaleVoice" class="voice-btn">Babaeng Boses</button>
+            <button id="stopVoice" class="voice-btn">Hinto</button>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2026 Ganito Manligaw Ako Dati. Lahat ng karapatan ay nakalaan.</p>
+    </footer>
+    
+    <div id="notification" class="notification"></div>
+    
+    <script>
+        // Check if browser supports speech synthesis
+        if ('speechSynthesis' in window) {
+            const synth = window.speechSynthesis;
+            let selectedVoice = null;
+            let maleVoiceIndex = -1;
+            let femaleVoiceIndex = -1;
+            
+            // Function to load voices
+            function loadVoices() {
+                const voices = synth.getVoices();
+                
+                // Find male and female voices (Tagalog if available)
+                for (let i = 0; i < voices.length; i++) {
+                    const voice = voices[i];
+                    if (voice.lang.includes('tl') || voice.lang.includes('fil')) {
+                        if (voice.name.toLowerCase().includes('male') || maleVoiceIndex === -1) {
+                            maleVoiceIndex = i;
+                        }
+                        if (voice.name.toLowerCase().includes('female') || femaleVoiceIndex === -1) {
+                            femaleVoiceIndex = i;
+                        }
+                    }
+                    
+                    // If no Tagalog voices found, use English
+                    if (maleVoiceIndex === -1 && voice.name.toLowerCase().includes('male')) {
+                        maleVoiceIndex = i;
+                    }
+                    if (femaleVoiceIndex === -1 && voice.name.toLowerCase().includes('female')) {
+                        femaleVoiceIndex = i;
+                    }
+                }
+                
+                // Default to first available voice if specific gender voices not found
+                if (maleVoiceIndex === -1 && voices.length > 0) maleVoiceIndex = 0;
+                if (femaleVoiceIndex === -1 && voices.length > 0) femaleVoiceIndex = 0;
+            }
+            
+            // Load voices initially and when they change
+            loadVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Function to speak text
+            function speak(text, isMale) {
+                // Cancel any ongoing speech
+                synth.cancel();
+                
+                // Create new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set voice based on gender
+                const voiceIndex = isMale ? maleVoiceIndex : femaleVoiceIndex;
+                if (voiceIndex >= 0 && voiceIndex < synth.getVoices().length) {
+                    utterance.voice = synth.getVoices()[voiceIndex];
+                }
+                
+                // Set language to Tagalog if available
+                utterance.lang = 'tl-PH';
+                
+                // Speak
+                synth.speak(utterance);
+                
+                // Show notification
+                showNotification(`Nagsasalita ang ${isMale ? 'lalaki' : 'babae'}...`);
+            }
+            
+            // Function to show notification
+            function showNotification(message) {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Add click event to item content
+            document.querySelectorAll('.item-content').forEach(item => {
+                item.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    const isMale = document.getElementById('maleVoice').classList.contains('active');
+                    speak(text, isMale);
+                });
+            });
+            
+            // Voice control buttons
+            document.getElementById('maleVoice').addEventListener('click', function() {
+                document.getElementById('maleVoice').classList.add('active');
+                document.getElementById('femaleVoice').classList.remove('active');
+                showNotification('Napili ang lalaking boses');
+            });
+            
+            document.getElementById('femaleVoice').addEventListener('click', function() {
+                document.getElementById('femaleVoice').classList.add('active');
+                document.getElementById('maleVoice').classList.remove('active');
+                showNotification('Napili ang babaeng boses');
+            });
+            
+            document.getElementById('stopVoice').addEventListener('click', function() {
+                synth.cancel();
+                showNotification('Inihinto ang pagboses');
+            });
+            
+            // Default to male voice
+            document.getElementById('maleVoice').classList.add('active');
+        } else {
+            // Browser doesn't support speech synthesis
+            showNotification('Ang iyong browser ay hindi suportado ang text-to-speech feature.');
+        }
+    </script>
+</body>
+</html>
